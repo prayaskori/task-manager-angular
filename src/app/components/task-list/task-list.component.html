@@ -1,0 +1,85 @@
+<div class="container list-page">
+  <div class="page-head">
+    <div>
+      <h1>My Tasks</h1>
+      <p class="page-sub" *ngIf="!loading && tasks.length">
+        {{ tasks.length }} task{{ tasks.length === 1 ? '' : 's' }} ·
+        {{ pendingCount }} pending
+      </p>
+    </div>
+  </div>
+
+  <div class="skeleton-list" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3]"></div>
+  </div>
+
+  <div class="empty-state" *ngIf="error">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <p class="error" style="margin:0">{{ error }}</p>
+  </div>
+
+  <div class="task-list" *ngIf="!loading && !error">
+    <div
+      *ngFor="let task of tasks"
+      class="task-card"
+      [appOverdueHighlight]="task.dueDate"
+      [completed]="task.completed"
+    >
+      <button
+        class="check-toggle"
+        [class.checked]="task.completed"
+        (click)="toggleComplete(task)"
+        [attr.aria-label]="task.completed ? 'Mark incomplete' : 'Mark complete'"
+      >
+        <svg *ngIf="task.completed" width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="task-body">
+        <div class="task-header">
+          <a [routerLink]="['/tasks', task.id]" class="task-title" [class.done]="task.completed">
+            {{ task.title }}
+          </a>
+          <span class="priority" [class]="task.priority">{{ task.priority }}</span>
+        </div>
+
+        <p class="task-desc" *ngIf="task.description">{{ task.description }}</p>
+
+        <div class="task-meta">
+          <span class="due-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="4.5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M3 9.5h18M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            {{ task.dueDate }}
+          </span>
+        </div>
+
+        <div class="task-actions">
+          <a [routerLink]="['/tasks', task.id]">
+            <button class="secondary">View</button>
+          </a>
+          <button class="danger" (click)="deleteTask(task.id!)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !error && tasks.length === 0">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p style="margin:0 0 14px">No tasks yet — add your first one.</p>
+    <a routerLink="/new"><button class="primary">+ New Task</button></a>
+  </div>
+</div>

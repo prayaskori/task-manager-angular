@@ -1,0 +1,50 @@
+<div class="container form-page">
+  <a routerLink="/" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Back to tasks
+  </a>
+
+  <div class="form-card">
+    <h2>New Task</h2>
+    <p class="form-sub">Add the details below to create a task.</p>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <label>Title</label>
+      <input formControlName="title" placeholder="e.g. Finish resume" />
+      <div class="error" *ngIf="f['title'].touched && f['title'].invalid">
+        Title is required (min 3 characters).
+      </div>
+
+      <label>Description</label>
+      <textarea formControlName="description" rows="3" placeholder="Optional details..."></textarea>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label>Due date</label>
+          <input type="date" formControlName="dueDate" />
+          <div class="error" *ngIf="f['dueDate'].touched && f['dueDate'].invalid">
+            Due date is required.
+          </div>
+        </div>
+
+        <div class="form-col">
+          <label>Priority</label>
+          <select formControlName="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Saving...' : 'Save Task' }}
+        </button>
+        <a routerLink="/"><button class="secondary" type="button">Cancel</button></a>
+      </div>
+    </form>
+  </div>
+</div>
