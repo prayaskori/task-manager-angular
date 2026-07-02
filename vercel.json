@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/tasks", "destination": "/api/tasks.js" },
+    { "source": "/api/tasks/:id", "destination": "/api/tasks.js?id=:id" }
+  ]
+}

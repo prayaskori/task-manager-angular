@@ -9,7 +9,9 @@ import { Task } from '../models/task.model';
   providedIn: 'root',
 })
 export class TaskService {
-  private readonly apiUrl = 'http://localhost:3000/tasks';
+  private readonly apiUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000/tasks'
+    : '/api/tasks';
 
   constructor(private http: HttpClient) {}
 
