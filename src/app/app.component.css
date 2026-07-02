@@ -1,17 +1,17 @@
 .app-header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(246, 246, 251, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  z-index: 50;
+  background: rgba(8, 7, 11, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .app-header-inner {
-  max-width: 760px;
+  max-width: 800px;
   margin: 0 auto;
-  padding: 16px 20px;
+  padding: 18px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,32 +20,44 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.brand:hover { color: var(--text); }
+.brand:hover {
+  opacity: 0.95;
+}
 
 .brand-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
   color: #fff;
-  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.55);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
 }
 
 .brand-name {
-  font-size: 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
   font-weight: 800;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
-.brand-accent { color: var(--primary); }
+.brand-accent {
+  background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-.header-cta button { padding: 8px 16px; font-size: 13.5px; }
+.header-cta button {
+  padding: 8px 18px;
+  font-size: 13px;
+}
 
-main { display: block; }
+main {
+  display: block;
+}
